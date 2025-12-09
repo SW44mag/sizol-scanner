@@ -1,0 +1,12 @@
+# Netlify Redirects für SIZOL Scanner PWA
+
+# SPA-Routing - alle Anfragen zu index.html
+/*    /index.html   200
+
+# Cache-Control für Service Worker
+/service-worker.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Cache-Control für Manifest
+/manifest.json
+  Cache-Control: public, max-age=3600

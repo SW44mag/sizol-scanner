@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="SIZOL Scanner - Lebensmittel-Informationssystem für bewusste Ernährung">
+    
+    <title>SIZOL Scanner - Lebensmittel-Info</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- QuaggaJS Barcode Scanner -->
+    <script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.7.3/dist/quagga.min.js"></script>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="sizol-logo">
+                <div class="logo-icon">🔍</div>
+                <h1>SIZOL Scanner</h1>
+                <p>Lebensmittel-Informationssystem</p>
+            </div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">🔍 SIZOL Scanner</h1>
+                <button id="info-btn" class="icon-btn" aria-label="Information">ℹ️</button>
+            </div>
+        </header>
+
+        <!-- Scanner View -->
+        <div id="scanner-view" class="view active">
+            <div class="scanner-container">
+                <div id="scanner-viewport" class="scanner-viewport">
+                    <video id="scanner-video" autoplay playsinline></video>
+                    <div class="scanner-overlay">
+                        <div class="scan-frame"></div>
+                        <p class="scan-hint">Barcode in den Rahmen halten</p>
+                    </div>
+                </div>
+                
+                <div class="scanner-controls">
+                    <button id="start-scan-btn" class="btn btn-primary btn-large">
+                        📷 Scannen starten
+                    </button>
+                    <button id="stop-scan-btn" class="btn btn-secondary btn-large" style="display: none;">
+                        ⏹️ Scannen stoppen
+                    </button>
+                    <button id="manual-input-btn" class="btn btn-outline">
+                        ⌨️ Barcode manuell eingeben
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Detail View -->
+        <div id="product-view" class="view">
+            <div class="product-detail-container">
+                <button id="back-btn" class="btn btn-back">← Zurück</button>
+                
+                <div id="product-content" class="product-content">
+                    <!-- Product details will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Modal -->
+        <div id="info-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>ℹ️ Über SIZOL Scanner</h2>
+                    <button class="modal-close" id="close-info-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="info-section">
+                        <h3>🎯 Was ist SIZOL Scanner?</h3>
+                        <p>Eine wissenschaftlich fundierte Informations-App für bewusste Ernährung.</p>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>📱 Funktionen:</h3>
+                        <ul>
+                            <li>🔍 Barcode-Scanner für Lebensmittel</li>
+                            <li>🧬 E-Nummern Analyse</li>
+                            <li>🐛 Insekten-Detektion</li>
+                            <li>🌾 GMO-Überwachung</li>
+                            <li>⚗️ Schadstoffe & Neurotoxine</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-section disclaimer">
+                        <h3>⚖️ Rechtlicher Hinweis:</h3>
+                        <p><strong>Diese App dient ausschließlich der Information.</strong></p>
+                        <p>Die bereitgestellten Informationen basieren auf wissenschaftlichen Quellen (WHO, EFSA, BfR), ersetzen jedoch keine medizinische oder ernährungswissenschaftliche Beratung.</p>
+                        <p>Bei gesundheitlichen Fragen konsultieren Sie bitte einen Arzt oder Ernährungsberater.</p>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>📚 Quellen:</h3>
+                        <p>WHO (World Health Organization), EFSA (European Food Safety Authority), BfR (Bundesinstitut für Risikobewertung)</p>
+                    </div>
+                    
+                    <div class="info-section sizol-info">
+                        <h3>🌟 SIZOL</h3>
+                        <p>Schulungs- und Informationszentrum Oberlausitz</p>
+                        <p>Für ganzheitliche Gesundheit und Bewusstseinsentwicklung</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Input Modal -->
+        <div id="manual-input-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>⌨️ Barcode eingeben</h2>
+                    <button class="modal-close" id="close-manual-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label for="manual-barcode">EAN/Barcode Nummer:</label>
+                        <input type="text" id="manual-barcode" class="input-field" 
+                               placeholder="z.B. 4001686309902" 
+                               pattern="[0-9]*" 
+                               inputmode="numeric">
+                    </div>
+                    <button id="search-manual-btn" class="btn btn-primary btn-large">
+                        🔍 Produkt suchen
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pwa-install.js"></script>
+</body>
+</html>

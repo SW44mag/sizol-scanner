@@ -1,0 +1,32 @@
+# SIZOL Scanner - Git Ignore
+
+# System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary Files
+*.tmp
+*.temp
+
+# Node (falls später benötigt)
+node_modules/
+package-lock.json
+
+# Build (falls später benötigt)
+dist/
+build/
+
+# Netlify
+.netlify/

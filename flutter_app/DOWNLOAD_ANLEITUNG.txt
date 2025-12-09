@@ -1,0 +1,11 @@
+SIZOL SCANNER - DOWNLOAD-ANLEITUNG
+
+1. Alle Dateien sind im Ordner "flutter_app" fertig
+2. Sie können diesen Ordner direkt nutzen
+
+ODER:
+
+Bitten Sie mich: "Erstelle eine ZIP-Datei"
+Dann packe ich alles zusammen für Sie.
+
+Projekt-Pfad: flutter_app/
