@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIZOL Scanner - Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .icon-preview {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 12px;
+        }
+        canvas {
+            border: 2px solid #ddd;
+            margin: 20px;
+            border-radius: 12px;
+        }
+        button {
+            background: #2E7D32;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #1B5E20;
+        }
+        .info {
+            background: #E3F2FD;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 SIZOL Scanner - Icon Generator</h1>
+    
+    <div class="info">
+        <h3>📱 Einfache Icon-Erstellung</h3>
+        <p>Klicken Sie auf die Buttons unten, um die Icons herunterzuladen.<br>
+        Die Icons werden automatisch in der richtigen Größe erstellt.</p>
+    </div>
+
+    <div class="icon-preview">
+        <h3>Icon-Vorschau</h3>
+        <canvas id="preview-canvas" width="192" height="192"></canvas>
+    </div>
+
+    <button onclick="downloadIcon(192)">📥 icon-192.png herunterladen</button>
+    <button onclick="downloadIcon(512)">📥 icon-512.png herunterladen</button>
+
+    <div class="info" style="margin-top: 40px;">
+        <h3>🎨 Professionelle Icons erstellen</h3>
+        <p>Für bessere Icons nutzen Sie:<br>
+        <a href="https://www.favicon-generator.org/" target="_blank" style="color: #2E7D32; font-weight: bold;">
+            → favicon-generator.org
+        </a></p>
+    </div>
+
+    <script>
+        // Draw SIZOL Scanner Icon
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#2E7D32'); // SIZOL Green
+            gradient.addColorStop(1, '#1976D2'); // SIZOL Blue
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+
+            // Draw magnifying glass
+            const centerX = size / 2;
+            const centerY = size / 2 - size * 0.05;
+            const radius = size * 0.25;
+
+            // Magnifying glass circle
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.08;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Handle
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(
+                centerX + radius * 0.7,
+                centerY + radius * 0.7
+            );
+            ctx.lineTo(
+                centerX + radius * 1.5,
+                centerY + radius * 1.5
+            );
+            ctx.stroke();
+
+            // Barcode lines inside magnifying glass
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.02;
+            const barcodeY = centerY;
+            const barcodeSpacing = size * 0.03;
+            const barcodeWidth = radius * 1.2;
+            const barcodeStartX = centerX - barcodeWidth / 2;
+
+            for (let i = 0; i < 6; i++) {
+                const x = barcodeStartX + i * barcodeSpacing;
+                const height = (i % 2 === 0) ? size * 0.15 : size * 0.1;
+                ctx.beginPath();
+                ctx.moveTo(x, barcodeY - height / 2);
+                ctx.lineTo(x, barcodeY + height / 2);
+                ctx.stroke();
+            }
+
+            // Text: SIZOL
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.12}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.fillText('SIZOL', centerX, size * 0.85);
+        }
+
+        // Preview on page load
+        window.onload = function() {
+            const preview = document.getElementById('preview-canvas');
+            drawIcon(preview, 192);
+        };
+
+        // Download icon
+        function downloadIcon(size) {
+            const canvas = document.createElement('canvas');
+            drawIcon(canvas, size);
+
+            // Convert to blob and download
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.download = `icon-${size}.png`;
+                link.href = url;
+                link.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+    </script>
+</body>
+</html>
